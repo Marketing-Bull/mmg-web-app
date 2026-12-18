@@ -1,9 +1,11 @@
 name: Check Eventbrite for new MMG events
 
-# Replaces the daily "Check Eventbrite for new MMG event" Claude routine.
+# Replaces the "Check Eventbrite for new MMG event" Claude routine.
+# Runs on the 1st and 15th of each month (Alex, 2026-12-18); start it by hand
+# from the Actions tab (Run workflow) to check in between.
 #
 # A plain Node step looks for upcoming events on the organizer page that are not
-# in data/events.json. Most days there are none and the job ends there, free.
+# in data/events.json. Most runs find none and the job ends there, free.
 # When something is new, scripts/eventbrite-add-events.mjs adds it: the record,
 # flyer conversion and static card are done in code, and Claude Haiku (the
 # cheapest current model) writes only the short summary and checks the flyer.
@@ -15,7 +17,7 @@ name: Check Eventbrite for new MMG events
 
 on:
   schedule:
-    - cron: "45 13 * * *" # 13:45 UTC = 8:45 AM EST / 9:45 AM EDT
+    - cron: "45 13 1,15 * *" # 1st and 15th, 13:45 UTC = 8:45 AM EST / 9:45 AM EDT
   workflow_dispatch:
     inputs:
       probe:
@@ -118,7 +120,7 @@ jobs:
           npm test
           git push -u origin "$BRANCH"
           {
-            echo "Found by the daily Eventbrite check (\`.github/workflows/eventbrite-check.yml\`)."
+            echo "Found by the twice-monthly Eventbrite check (\`.github/workflows/eventbrite-check.yml\`)."
             echo
             echo "**After merging, open the content manager and click Publish Events.** The live site serves the Vercel Blob copy first, so this commit will not appear until that is done."
             echo
