@@ -294,11 +294,14 @@
       startDate: eventDateTime(dateKey, event.startTime),
       eventStatus: "https://schema.org/EventScheduled",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-      organizer: {
-        "@type": "Organization",
-        name: "Miller's Marketing Group",
-        url: SITE_ORIGIN + "/",
-      },
+      // An event MMG sponsors rather than runs names its host in `organizer`.
+      organizer: event.organizer
+        ? { "@type": "Organization", name: event.organizer }
+        : {
+            "@type": "Organization",
+            name: "Miller's Marketing Group",
+            url: SITE_ORIGIN + "/",
+          },
     };
 
     var endDate = eventDateTime(dateKey, event.endTime);

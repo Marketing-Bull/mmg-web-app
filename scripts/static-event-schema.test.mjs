@@ -109,3 +109,10 @@ test("markup in a summary cannot close the script tag", () => {
   assert.doesNotMatch(html, /<\/script><b>/);
   assert.match(html, /\\u003c\/script>/);
 });
+
+test("a hosted event names its own organizer, and MMG stays the default", () => {
+  const [own] = buildSchemaNodes([base], "2026-12-01");
+  const [hosted] = buildSchemaNodes([{ ...base, organizer: "Some Bar Association" }], "2026-12-01");
+  assert.equal(own.organizer.name, "Miller's Marketing Group");
+  assert.deepEqual(hosted.organizer, { "@type": "Organization", name: "Some Bar Association" });
+});
