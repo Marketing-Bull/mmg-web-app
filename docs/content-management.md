@@ -49,6 +49,7 @@ changes are still there; nothing is lost.
 | `city` | City shown in the event card. |
 | `venue` | Venue name. |
 | `streetAddress` / `state` / `postalCode` | The venue's street, two-letter state (`FL`) and ZIP. Filled in automatically by **Add from Eventbrite**. Worth setting: search engines want a full address before they will show an event, and leaving them blank means none is published (nothing is guessed). |
+| `organizer` | Not in the form; set it in `data/events.json` for an event MMG sponsors but does not run. Search engines are then told that host instead of MMG. |
 | `type` | Dropdown of previously-used categories. Pick **+ Add new type…** to add one on the fly. |
 | `summary` | One or two short sentences. |
 | `image` (Event Flyer Image) | Paste an Instagram post/reel URL and click **Use this Instagram photo**, or use **Upload an image** to pick a file directly. Max 3MB. |
